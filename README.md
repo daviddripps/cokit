@@ -59,3 +59,15 @@ pnpm run build
 ```
 
 The CLI currently supports help and a development version flag. Its Go module lives in `apps/cli`. Run `go test ./...` there to test just the CLI. The root test command also runs the existing local dispatcher tests.
+
+## Formatting
+
+From the repository root, run `pnpm format` to write changes and
+`pnpm format:check` to check without writing. Both commands run gofmt
+first, then Biome with its default formatting for JavaScript, TypeScript
+and JSON. Use [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
+for naming and idioms.
+
+Keep generated output in a `generated/` directory. Go files with the
+standard generated-code header and Biome files named `*.generated.*`
+are also skipped.
