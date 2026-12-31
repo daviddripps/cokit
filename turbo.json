@@ -1,8 +1,14 @@
 {
-  "$schema": "https://turbo.build/schema.json",
-  "globalPassThroughEnv": ["GOCACHE", "GOPATH", "GOOS", "GOARCH", "CGO_ENABLED"],
-  "tasks": {
-    "build": { "outputs": ["bin/**"], "cache": false },
-    "test": { "cache": false }
-  }
+	"$schema": "https://turbo.build/schema.json",
+	"globalPassThroughEnv": [
+		"GOCACHE",
+		"GOPATH",
+		"GOOS",
+		"GOARCH",
+		"CGO_ENABLED"
+	],
+	"tasks": {
+		"build": { "outputs": ["bin/**"], "cache": false },
+		"test": { "cache": false }
+	}
 }

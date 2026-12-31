@@ -1,0 +1,12 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": [
+			"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc}",
+			"!!**/{node_modules,vendor,bin,dist,build,generated}",
+			"!**/*.generated.*",
+			"!**/*lock.json"
+		]
+	}
+}

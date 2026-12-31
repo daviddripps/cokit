@@ -1,5 +1,7 @@
 {
-  "name": "@cokit/local-notion-dispatcher",
-  "private": true,
-  "scripts": { "test": "node --test dispatch.test.mjs" }
+	"name": "@cokit/local-notion-dispatcher",
+	"private": true,
+	"scripts": {
+		"test": "node --test dispatch.test.mjs"
+	}
 }
