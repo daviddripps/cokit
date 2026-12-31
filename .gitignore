@@ -3,3 +3,7 @@
 config.json
 token
 .env*
+
+node_modules/
+.turbo/
+/apps/cli/bin/

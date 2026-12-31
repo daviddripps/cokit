@@ -1,0 +1,16 @@
+{
+  "name": "cokit",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "workspaces": [
+    "apps/*",
+    "local-notion-dispatcher"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "2.11.19"
+  }
+}

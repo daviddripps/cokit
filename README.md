@@ -46,3 +46,16 @@ Enter `primary` and your Notion integration token when prompted. Check the queue
 In Notion, create a task with a short draft in its body and set its status to **Ready for Work**. In the run database, create **Review my draft**, link the task, select **Editor**, and set **Queued** last.
 
 Keep the Mac awake and signed in. It checks for work every five minutes. When the run reaches **Review**, open it to read the feedback. If it reaches **Blocked** or **Failed**, check **Summary** and the [recovery guide](local-notion-dispatcher/README.md#dispatch-and-recovery).
+
+## Develop the Go CLI
+
+The Turborepo uses npm workspaces. Use Node.js 22.9+ with npm 11 and Go 1.19 or newer. From the repository root, run:
+
+```sh
+npm ci
+npm test
+npm run build
+./apps/cli/bin/cokit --help
+```
+
+The CLI currently supports help and a development version flag. Its Go module lives in `apps/cli`. Run `go test ./...` there to test just the CLI. The root test command also runs the existing local dispatcher tests.
