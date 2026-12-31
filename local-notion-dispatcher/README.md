@@ -1,0 +1,38 @@
+# Local Notion Dispatcher
+
+Run a company's Notion assignments on one designated Mac using subscription-authenticated Codex and Claude Code. No inbound listener, remote polling of the Mac, backup worker or Notion AI is required. Each company uses its own installation, token and Notion configuration.
+
+## Prepare Notion
+
+Use the supplied private configuration for an existing workspace. For another company copy config.example.json outside Git, replace placeholders and delete optional project entries you do not use. Give an internal Notion connection read, insert and update access to the following resources. Restrict editing to trusted operators.
+
+- One or more run databases. Each needs Run (title), Task (relation), Agent and Client (select), Started and Finished (date), Summary (text) and State (select with Queued, Running, Blocked, Failed, Review and Completed). Add Project (relation) for project-only work. Use data source IDs in queues.
+- Related task and project databases. Tasks need Status (status, Ready for Work and Done). Project and Depends on are optional relations. Grant access to linked pages so Notion returns the relations.
+- Agent directory page. Each direct child page is a profile. Its title matches Agent, ignoring case, spaces, hyphens and .md. Put a line such as “Preferred client — Codex” or “Preferred client — Claude Code” above the instructions. Matching project profiles override shared profiles. Client on the run overrides the default.
+- Health database with one primary row. Set health to the row page ID. Use Machine (title), Installation (text), Last heartbeat (date), and Availability (formula). Leave Installation and Last heartbeat empty at first. Suggested formula:
+
+```
+if(empty(prop("Last heartbeat")), "Not connected", if(dateBetween(now(), prop("Last heartbeat"), "minutes") >= 15, "Offline · waiting", "Online"))
+```
+
+## Install on the primary Mac only
+
+1. Install Node 22+, Git and both CLIs. Sign in to Codex via ChatGPT and Claude Code via your Claude plan. Disable account-level paid overages for a hard budget cap. The dispatcher checks authentication and omits API-key environment variables, but cannot enforce vendor billing settings.
+2. In the private JSON, projects maps project page IDs to optional settings. Add repo with an absolute checkout path for engineering. Never put credentials in this file. Only roles in editors can edit, and require Codex and a mapped repo. Other assignments use a read-only clone or empty directory. Context arrays hold additional Notion page IDs. Only committed HEAD is cloned. No automatic pull, dependency installation, push, merge or deployment.
+3. In Terminal run `bash setup.command /absolute/path/to/private.json` from this directory. Supply the token at the hidden prompt. The installer checks connections and previews one assignment before requesting activation. The token lives in ~/.local-notion-dispatcher/token with mode 600. Keep this directory private. Use a dedicated macOS account, trusted profiles, repositories and input. CLI sandboxing is not a secret vault.
+4. Inspect ~/.local-notion-dispatcher/config.json to change configuration after install. Run `node ~/.local-notion-dispatcher/dispatch.mjs check` to validate access and `node ~/.local-notion-dispatcher/dispatch.mjs preview` to check the queue without invoking a client.
+
+## Dispatch and recovery
+
+Create one run per attempt. Link either a Ready for Work task with completed dependencies, or a project with instructions in the run body. Standalone tasks are supported. Include source text directly. Arbitrary links, attachments and analytics are not fetched. Select Agent and set Queued last. The dispatcher selects the oldest queued assignment across configured sources. The output is appended to the run for human review. Changes stay in ~/.local-notion-dispatcher/runs/<page-id>/work with result.txt alongside work. Clean up retained clones after review.
+
+A launchd heartbeat runs at login and every five minutes while awake. Each successful heartbeat triggers the separate queue worker. A different installation ID cannot claim a registered primary. Do not copy the installation directory to another Mac. The health formula indicates a 15-minute gap when Notion recalculates. A disconnected Mac cannot log remotely while offline. On return it records the missed interval on the health page. Sleep, network and service outages are indistinguishable. Pending work stays queued. A local journal allows interrupted preparation to retry and saved answers to be posted. If a client was started and no answer survived, the run fails for manual review to avoid repeating potentially completed work.
+
+Check ~/.local-notion-dispatcher/errors.log. A Running row without a matching journal pauses new work. Verify no client is active before resolving it. To stop, unload both agents while idle and move their plist files out of ~/Library/LaunchAgents before the next login.
+
+```sh
+launchctl bootout "gui/$(id -u)/local.notion.dispatcher.heartbeat"
+launchctl bootout "gui/$(id -u)/local.notion.dispatcher"
+```
+
+Only clear the health row's Installation field when retiring an inactive primary. Run `node --test dispatch.test.mjs` here for offline tests using fake Notion and CLI responses.

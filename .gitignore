@@ -1,0 +1,5 @@
+.DS_Store
+*.private.json
+config.json
+token
+.env*
