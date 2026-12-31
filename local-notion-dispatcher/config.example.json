@@ -1,14 +1,14 @@
 {
-  "queues": ["RUNS_DATA_SOURCE_ID"],
-  "agents": "AGENT_DIRECTORY_PAGE_ID",
-  "health": "PRIMARY_HEALTH_ROW_PAGE_ID",
-  "editors": ["Engineer"],
-  "projects": {
-    "PROJECT_PAGE_ID": {
-      "repo": "/absolute/path/to/checkout",
-      "agents": "OPTIONAL_PROJECT_AGENT_DIRECTORY_PAGE_ID",
-      "context": [],
-      "roleContext": {}
-    }
-  }
+	"queues": ["RUNS_DATA_SOURCE_ID"],
+	"agents": "AGENT_DIRECTORY_PAGE_ID",
+	"health": "PRIMARY_HEALTH_ROW_PAGE_ID",
+	"editors": ["Engineer"],
+	"projects": {
+		"PROJECT_PAGE_ID": {
+			"repo": "/absolute/path/to/checkout",
+			"agents": "OPTIONAL_PROJECT_AGENT_DIRECTORY_PAGE_ID",
+			"context": [],
+			"roleContext": {}
+		}
+	}
 }

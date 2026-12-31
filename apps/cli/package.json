@@ -1,8 +1,8 @@
 {
-  "name": "@cokit/cli",
-  "private": true,
-  "scripts": {
-    "build": "go build -o bin/cokit .",
-    "test": "go test ./..."
-  }
+	"name": "@cokit/cli",
+	"private": true,
+	"scripts": {
+		"build": "go build -o bin/cokit .",
+		"test": "go test ./..."
+	}
 }
