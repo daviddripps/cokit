@@ -1,10 +1,35 @@
 # Local Notion Dispatcher
 
-Run a company's Notion assignments on one designated Mac using subscription-authenticated Codex and Claude Code. No inbound listener, remote polling of the Mac, backup worker or Notion AI is required. Each company uses its own installation, token and Notion configuration.
+Use this dispatcher to get a Notion workflow running quickly on one Mac. Try an agent profile, queue a real assignment, and review the result before expanding the workflow.
+
+**Use it for local development and small, trusted pilots only.** It cannot scale to company-wide production. One signed-in Mac runs one assignment at a time using local credentials. If it sleeps or disconnects, work waits. There is no failover or isolation between operators.
+
+## Quick start
+
+Start with a read-only Editor assignment. It exercises the full workflow without requiring a project checkout or granting code-editing access.
+
+1. On the designated Mac, install Git, Node.js 22 or later, Codex CLI and Claude Code. Sign in to Codex with ChatGPT and Claude Code with your Claude subscription. You need a Notion integration token, but no model API keys.
+2. Clone the repository and open the dispatcher directory.
+
+   ```sh
+   git clone https://github.com/daviddripps/cokit.git
+   cd cokit/local-notion-dispatcher
+   ```
+
+3. If your workspace is already configured, save its private JSON file as `~/cokit.private.json`. Otherwise, run `cp -n config.example.json ~/cokit.private.json`, then [prepare Notion](#prepare-notion) and fill in the IDs. For this first run, set `projects` to `{}`. Use an empty test queue and an Editor profile with `Preferred client — Claude Code` followed by instructions to review a draft.
+4. Run the installer. Enter `primary` and your Notion token when prompted. Check the queue preview before typing `yes` to enable automatic execution for all configured queues.
+
+   ```sh
+   bash setup.command "$HOME/cokit.private.json"
+   ```
+
+5. In Notion, create a task with a short draft in its body and set its status to **Ready for Work**. Create a run titled **Review my draft**, link the task, select **Editor**, and set **Queued** last.
+
+Keep the Mac awake and signed in. The dispatcher checks for work every five minutes. When the run reaches **Review**, open it to read the feedback. If it reaches **Blocked** or **Failed**, check **Summary** for the reason.
 
 ## Prepare Notion
 
-Use the supplied private configuration for an existing workspace. For another company copy config.example.json outside Git, replace placeholders and delete optional project entries you do not use. Give an internal Notion connection read, insert and update access to the following resources. Restrict editing to trusted operators.
+Keep your workspace configuration outside Git. Replace placeholders in your private copy of [config.example.json](config.example.json) and remove unused project entries. Give an internal Notion connection read, insert and update access to the following resources. Restrict editing to trusted operators.
 
 - One or more run databases. Each needs Run (title), Task (relation), Agent and Client (select), Started and Finished (date), Summary (text) and State (select with Queued, Running, Blocked, Failed, Review and Completed). Add Project (relation) for project-only work. Use data source IDs in queues.
 - Related task and project databases. Tasks need Status (status, Ready for Work and Done). Project and Depends on are optional relations. Grant access to linked pages so Notion returns the relations.
