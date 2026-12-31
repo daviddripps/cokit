@@ -49,12 +49,12 @@ Keep the Mac awake and signed in. It checks for work every five minutes. When th
 
 ## Develop the Go CLI
 
-The Turborepo uses npm workspaces. Use Node.js 22.9+ with npm 11 and Go 1.19 or newer. From the repository root, run:
+The Turborepo uses pnpm workspaces. Use Node.js 26 with pnpm 12.31.0 and Go 1.19 or newer. From the repository root, run:
 
 ```sh
-npm ci
-npm test
-npm run build
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run build
 ./apps/cli/bin/cokit --help
 ```
 

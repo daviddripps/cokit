@@ -1,11 +1,7 @@
 {
   "name": "cokit",
   "private": true,
-  "packageManager": "npm@11.21.3",
-  "workspaces": [
-    "apps/*",
-    "local-notion-dispatcher"
-  ],
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test"
