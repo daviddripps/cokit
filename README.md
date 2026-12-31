@@ -1,9 +1,48 @@
 # cokit
 
-Use the [Local Notion Dispatcher](local-notion-dispatcher/README.md) to try agent workflows on a single Mac. Start with a small assignment in Notion, run it through Codex or Claude Code, and review the result on the same page.
-
-**This release is for local development and small, trusted pilots.** It cannot support a company-wide production deployment. One Mac processes one assignment at a time, and work waits whenever that Mac is offline.
+cokit connects assignments in Notion with agents that do the work and return results for review. Keep tasks, agent instructions, and run history in your workspace.
 
 ## Quick start
 
-[Set up your first local run](local-notion-dispatcher/README.md#quick-start) using your existing ChatGPT and Claude subscriptions. You can test routing and agent instructions before investing in hosted infrastructure or provisioning model API keys. You’ll need a Notion integration token for workspace access.
+The fastest way to try cokit is to run the [Local Notion Dispatcher](local-notion-dispatcher/README.md) on one Mac with your existing ChatGPT and Claude subscriptions. For your first run, ask an Editor to review a draft. You can test the whole workflow without hosting a service, provisioning model API keys, or granting access to a codebase.
+
+**This setup is for local development and small, trusted pilots.** One Mac handles one assignment at a time. Work waits when the Mac is offline, so this setup cannot support company-wide production use.
+
+### 1. Get cokit
+
+Install Git, Node.js 22 or later, Codex CLI, and Claude Code. Sign in to Codex with ChatGPT and to Claude Code with your Claude subscription.
+
+```sh
+git clone https://github.com/daviddripps/cokit.git
+cd cokit
+```
+
+### 2. Connect a Notion workspace
+
+If you already have a workspace configuration, save a private copy as `~/cokit.private.json`. Otherwise, copy the example and follow [Prepare Notion](local-notion-dispatcher/README.md#prepare-notion) to create the databases, grant integration access, and fill in the IDs.
+
+```sh
+cp -n local-notion-dispatcher/config.example.json "$HOME/cokit.private.json"
+```
+
+For a first run, use an empty test queue and set `projects` to `{}` in the test configuration. Create an **Editor** page in the agent directory with these instructions.
+
+> Preferred client — Claude Code
+>
+> Read the draft in the task. Identify the strongest passage and suggest one revision that preserves the author's voice.
+
+### 3. Start the local dispatcher
+
+From the repository root, run the installer.
+
+```sh
+bash local-notion-dispatcher/setup.command "$HOME/cokit.private.json"
+```
+
+Enter `primary` and your Notion integration token when prompted. Check the queue preview before typing `yes`. This enables automatic execution for every configured queue.
+
+### 4. Review your first result
+
+In Notion, create a task with a short draft in its body and set its status to **Ready for Work**. In the run database, create **Review my draft**, link the task, select **Editor**, and set **Queued** last.
+
+Keep the Mac awake and signed in. It checks for work every five minutes. When the run reaches **Review**, open it to read the feedback. If it reaches **Blocked** or **Failed**, check **Summary** and the [recovery guide](local-notion-dispatcher/README.md#dispatch-and-recovery).

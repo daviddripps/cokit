@@ -4,28 +4,7 @@ Use this dispatcher to get a Notion workflow running quickly on one Mac. Try an 
 
 **Use it for local development and small, trusted pilots only.** It cannot scale to company-wide production. One signed-in Mac runs one assignment at a time using local credentials. If it sleeps or disconnects, work waits. There is no failover or isolation between operators.
 
-## Quick start
-
-Start with a read-only Editor assignment. It exercises the full workflow without requiring a project checkout or granting code-editing access.
-
-1. On the designated Mac, install Git, Node.js 22 or later, Codex CLI and Claude Code. Sign in to Codex with ChatGPT and Claude Code with your Claude subscription. You need a Notion integration token, but no model API keys.
-2. Clone the repository and open the dispatcher directory.
-
-   ```sh
-   git clone https://github.com/daviddripps/cokit.git
-   cd cokit/local-notion-dispatcher
-   ```
-
-3. If your workspace is already configured, save its private JSON file as `~/cokit.private.json`. Otherwise, run `cp -n config.example.json ~/cokit.private.json`, then [prepare Notion](#prepare-notion) and fill in the IDs. For this first run, set `projects` to `{}`. Use an empty test queue and an Editor profile with `Preferred client — Claude Code` followed by instructions to review a draft.
-4. Run the installer. Enter `primary` and your Notion token when prompted. Check the queue preview before typing `yes` to enable automatic execution for all configured queues.
-
-   ```sh
-   bash setup.command "$HOME/cokit.private.json"
-   ```
-
-5. In Notion, create a task with a short draft in its body and set its status to **Ready for Work**. Create a run titled **Review my draft**, link the task, select **Editor**, and set **Queued** last.
-
-Keep the Mac awake and signed in. The dispatcher checks for work every five minutes. When the run reaches **Review**, open it to read the feedback. If it reaches **Blocked** or **Failed**, check **Summary** for the reason.
+For your first assignment, follow the [cokit quick start](../README.md#quick-start).
 
 ## Prepare Notion
 
